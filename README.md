@@ -25,8 +25,8 @@
 > re-exports it as `thoth::expressions`, so existing paths keep working; new
 > code should depend on that crate directly.
 
-> **Status -- v0.3.0.** Consumers pin
-> `git = "https://github.com/Remade-With-Rust/thoth.git", tag = "v0.3.0"`.
+> **Status -- v0.4.0.** Consumers pin
+> `git = "https://github.com/Remade-With-Rust/thoth.git", tag = "v0.4.0"`.
 > Core is `no_std` / wasm-checked. Plans:
 > [symbols](docs/plans/symbols-crate.md) |
 > [tokens](docs/plans/tokens-crate.md) |
@@ -57,21 +57,21 @@
 Not on crates.io yet. From a sibling checkout or git tag:
 
 ```toml
-thoth = { git = "https://github.com/Remade-With-Rust/thoth.git", tag = "v0.3.0" }
+thoth = { git = "https://github.com/Remade-With-Rust/thoth.git", tag = "v0.4.0" }
 # bring your own allocator (libraries / mata-alloc portfolios):
-# thoth = { git = "...", tag = "v0.3.0", default-features = false }
+# thoth = { git = "...", tag = "v0.4.0", default-features = false }
 # accessible HTML helpers (preferred):
-# thoth = { git = "...", tag = "v0.3.0", features = ["a11y"] }
+# thoth = { git = "...", tag = "v0.4.0", features = ["a11y"] }
 # v0.1 compat alias (enables a11y + symbols::html::labelled):
-# thoth = { git = "...", tag = "v0.3.0", features = ["html"] }
+# thoth = { git = "...", tag = "v0.4.0", features = ["html"] }
 # CSS :root emitter for design tokens:
-# thoth = { git = "...", tag = "v0.3.0", features = ["css"] }
+# thoth = { git = "...", tag = "v0.4.0", features = ["css"] }
 # Oniguruma remake: prefer the standalone crate for new code --
 # rusty_expressions = "X.Y"   (crates.io)
 # The in-tree module remains available:
-# thoth = { git = "...", tag = "v0.3.0", default-features = false, features = ["expressions"] }
+# thoth = { git = "...", tag = "v0.4.0", default-features = false, features = ["expressions"] }
 # hardened allocator (guard pages + encrypted free lists):
-# thoth = { git = "...", tag = "v0.3.0", features = ["secure"] }
+# thoth = { git = "...", tag = "v0.4.0", features = ["secure"] }
 # local path while developing:
 # thoth = { path = "../thoth" }
 ```
@@ -106,10 +106,10 @@ An unconfigured app should get the hardened allocator, so this is opt-**out**:
 
 ```toml
 # Bring your own (jemalloc, mimalloc, system, mata-alloc, ...)
-thoth = { git = "...", tag = "v0.3.0", default-features = false }
+thoth = { git = "...", tag = "v0.4.0", default-features = false }
 
 # Or the hardened profile
-thoth = { git = "...", tag = "v0.3.0", features = ["secure"] }
+thoth = { git = "...", tag = "v0.4.0", features = ["secure"] }
 ```
 
 Disabling it removes `rusty_alloc` from the dependency graph entirely.
